@@ -1,0 +1,43 @@
+# Airtest++ GitLab CI 配置示例
+# 将此文件放在项目根目录
+
+stages:
+  - test
+  - report
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+before_script:
+  - python -m venv venv
+  - source venv/bin/activate || venv\Scripts\activate
+  - pip install -r requirements.txt
+
+run_tests:
+  stage: test
+  script:
+    - python run.py --batch
+  artifacts:
+    paths:
+      - reports/
+    expire_in: 1 week
+  allow_failure: false
+
+generate_report:
+  stage: report
+  dependencies:
+    - run_tests
+  script:
+    - echo "报告已生成在 reports/ 目录"
+  artifacts:
+    paths:
+      - reports/
+    expire_in: 1 month
+  only:
+    - main
+    - develop

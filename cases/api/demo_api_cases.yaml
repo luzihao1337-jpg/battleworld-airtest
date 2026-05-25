@@ -1,0 +1,41 @@
+# Airtest++ API 接口测试用例示例
+# 基于 requests，支持 RESTful / GraphQL
+# 运行方式: python run.py --type api --case cases/api/demo_api_cases.yaml
+
+- name: 获取用户列表
+  url: https://jsonplaceholder.typicode.com/users
+  method: GET
+  assertions:
+    - type: status_code
+      expected: 200
+    - type: response_contains
+      expected: "id"
+
+- name: 获取单个用户详情
+  url: https://jsonplaceholder.typicode.com/users/1
+  method: GET
+  assertions:
+    - type: status_code
+      expected: 200
+    - type: json_path
+      path: $.id
+      expected: 1
+    - type: json_path
+      path: $.name
+      expected_is_not_null: true
+
+- name: 创建帖子（POST 示例）
+  url: https://jsonplaceholder.typicode.com/posts
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    title: Airtest++ 测试
+    body: 这是一个由 Airtest++ 自动生成的接口测试用例
+    userId: 1
+  assertions:
+    - type: status_code
+      expected: 201
+    - type: json_path
+      path: $.id
+      expected_is_not_null: true

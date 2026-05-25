@@ -1,0 +1,30 @@
+# Airtest++ 性能/压力测试用例示例
+# 基于 locust 风格的并发压测引擎
+# 运行方式: python run.py --type perf --case cases/perf/demo_perf_cases.yaml
+
+- name: 用户列表接口压测
+  url: https://jsonplaceholder.typicode.com/users
+  method: GET
+  concurrent: 5
+  duration: 10
+  ramp_up: 2
+
+- name: 帖子详情接口压测
+  url: https://jsonplaceholder.typicode.com/posts/1
+  method: GET
+  concurrent: 10
+  duration: 15
+  ramp_up: 3
+
+- name: 创建帖子接口压测
+  url: https://jsonplaceholder.typicode.com/posts
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    title: perf_test
+    body: load testing by Airtest++
+    userId: 1
+  concurrent: 3
+  duration: 10
+  ramp_up: 2

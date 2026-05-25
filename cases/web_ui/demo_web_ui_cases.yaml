@@ -1,0 +1,32 @@
+# Airtest++ Web UI 测试用例示例
+# 基于 Selenium，支持 Chrome/Firefox/Edge
+# 运行方式: python run.py --type web_ui --case cases/web_ui/demo_web_ui_cases.yaml
+
+- name: 百度搜索流程
+  url: https://www.baidu.com
+  browser: chrome
+  steps:
+    - action: assert_exist
+      selector: '#kw'
+    - action: input
+      selector: '#kw'
+      value: "Airtest++ 智能测试框架"
+    - action: click
+      selector: '#su'
+    - action: sleep
+      seconds: 2
+    - action: assert_text
+      selector: '.result'
+      expected: "Airtest"
+
+- name: 百度首页元素检查
+  url: https://www.baidu.com
+  browser: chrome
+  steps:
+    - action: assert_exist
+      selector: '#su'
+    - action: assert_exist
+      selector: '#kw'
+    - action: assert_text
+      selector: 'a[href="http://news.baidu.com"]'
+      expected: "新闻"

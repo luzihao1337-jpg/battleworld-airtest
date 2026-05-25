@@ -1,0 +1,84 @@
+# Airtest 自动化测试框架配置
+# 修改此文件即可适配不同环境，无需改动代码
+
+# ==================== 环境配置 ====================
+env: test  # test / staging / production
+
+# ==================== 设备配置 ====================
+devices:
+  android:
+    - serial: "auto"  # auto 表示自动连接第一个可用设备，或指定如 "ABCD1234"
+      ip: ""  # 无线连接时填写，如 "192.168.1.100:5555"
+      resolution: [1080, 1920]
+    # - serial: "EFGH5678"
+    #   ip: ""
+    #   resolution: [1080, 2400]
+
+  windows:
+    - title: ""  # 窗口标题模糊匹配，如 "计算器"
+      process: ""  # 进程名，如 "notepad.exe"
+
+  web:
+    - browser: "chrome"  # chrome / firefox / edge
+      url: "https://www.example.com"
+      headless: false
+
+# ==================== 图像识别配置 ====================
+image_matching:
+  default_threshold: 0.7
+  record_pos_enabled: true
+  cvstrategy: ["tpl", "sift", "brisk"]  # 匹配算法优先级
+  rgb: true  # 是否使用彩色匹配，false 则使用灰度（更快）
+  target_size: null  # 如 [720, 1280] 表示将截图缩放到该尺寸再匹配，null 表示不缩放
+
+# ==================== 等待与超时配置 ====================
+timeouts:
+  short: 3    # 高频操作，如点击按钮
+  medium: 10  # 常规操作，如页面跳转
+  long: 30    # 低频操作，如网络请求、应用启动
+  poll_interval: 0.5  # 轮询间隔（秒）
+
+# ==================== 弹窗拦截配置 ====================
+popup:
+  enabled: true
+  check_interval: 2  # 每隔多少秒检查一次弹窗
+  templates_dir: "images/popups"  # 弹窗截图存放目录
+  auto_close: true  # 是否自动关闭检测到的弹窗
+
+# ==================== 重试配置 ====================
+retry:
+  max_attempts: 3
+  interval: 1  # 重试间隔（秒）
+  backoff: 2   # 退避倍数，如 1, 2, 4 秒递增
+
+# ==================== 日志配置 ====================
+logging:
+  level: "INFO"  # DEBUG / INFO / WARNING / ERROR
+  file: "reports/logs/test_run.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  console_output: true
+
+# ==================== 报告配置 ====================
+report:
+  output_dir: "reports"
+  template: "default"  # default / minimal / detailed
+  auto_open: false  # 测试完成后是否自动打开报告
+  include_screenshots: true
+  include_logs: true
+
+# ==================== AI 智能助手配置 ====================
+# 支持：zhipu(智谱GLM-4-Flash免费)、qwen(通义千问)、moonshot(Kimi)、deepseek
+# 推荐新手先用智谱 GLM-4-Flash，完全免费！
+ai:
+  enabled: true
+  provider: "zhipu"  # zhipu / qwen / moonshot / deepseek
+  api_key: ""        # 在此处填入你的 API Key
+  auto_report: true  # 测试完成后自动生成 AI 分析报告
+
+# ==================== CI/CD 配置 ====================
+ci:
+  enabled: false
+  webhook_url: ""  # 飞书/钉钉/企业微信机器人地址
+  notify_on_failure: true
+  notify_on_success: false

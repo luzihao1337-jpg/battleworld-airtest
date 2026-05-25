@@ -1,0 +1,96 @@
+# Airtest++ CLI 游戏测试示例
+# 适用于 TCP + JSON 协议的实时游戏服务器
+# 目标项目: battleworld (Go 分布式游戏服务器)
+# 运行前请确保游戏网关已启动，默认地址 127.0.0.1:9310
+
+- name: 登录并进入青岚要塞
+  host: 127.0.0.1
+  port: 9310
+  username: airtest_player_1
+  password: test123
+  register_if_needed: true
+  steps:
+    - type: login
+    - type: wait
+      seconds: 1
+  assertions:
+    - type: state_path
+      path: self.alive
+      expected: true
+    - type: state_path
+      path: self.hp
+      expected_above: 0
+    - type: state_path
+      path: map.name
+      expected_is_not_null: true
+
+- name: 移动与战斗验证
+  host: 127.0.0.1
+  port: 9310
+  username: airtest_player_2
+  password: test123
+  register_if_needed: true
+  steps:
+    - type: login
+    - type: wait
+      seconds: 1
+    - type: move
+      dir: right
+    - type: move
+      dir: right
+    - type: attack
+    - type: wait
+      seconds: 1
+    - type: heal
+    - type: wait
+      seconds: 1
+  assertions:
+    - type: alive
+      expected: true
+    - type: hp_above
+      threshold: 0
+    - type: event_contains
+      text: "攻击"
+
+- name: 地图切换与首领挑战
+  host: 127.0.0.1
+  port: 9310
+  username: airtest_player_3
+  password: test123
+  register_if_needed: true
+  steps:
+    - type: login
+    - type: wait
+      seconds: 1
+    - type: switch_map
+      map_id: cave
+    - type: wait
+      seconds: 2
+    - type: boss_attack
+    - type: wait
+      seconds: 2
+  assertions:
+    - type: state_path
+      path: map.id
+      expected: cave
+    - type: alive
+      expected: true
+
+- name: 商店购买验证
+  host: 127.0.0.1
+  port: 9310
+  username: airtest_player_4
+  password: test123
+  register_if_needed: true
+  steps:
+    - type: login
+    - type: wait
+      seconds: 1
+    - type: shop
+      item: potion
+    - type: wait
+      seconds: 1
+  assertions:
+    - type: state_path
+      path: self.potions
+      expected_above: 0
